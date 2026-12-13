@@ -10,6 +10,7 @@ management remains planned.
 - Ruby 3.3.14 (see `.ruby-version`)
 - Bundler
 - SQLite
+- libvips (required for Active Storage image variants)
 - Node.js and Yarn 1 (used to build Bootstrap CSS)
 
 Install the JavaScript dependencies, build the CSS, and prepare the application:
