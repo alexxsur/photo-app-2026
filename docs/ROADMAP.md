@@ -43,19 +43,20 @@ checks; the remaining roadmap covers production readiness and product features.
 ## Step 5 — Landing with plans
 
 - [x] Welcome hero (unauthenticated users)
-- [x] Premium plan ($10) and Amaze plan ($20) with a sign-up button
+- [x] Premium plan ($10 one-time) and Amaze plan ($20 one-time) with a sign-up button
 - [x] “Welcome” message with email when signed in
 - [x] Landing styles (gradient hero and plan cards)
 
 ## Step 6 — Payment at sign-up
 
-- [ ] Stripe gem and initializer (keys in credentials)
-- [ ] `Payment` model and migration (email, Stripe id, `user_id`)
-- [ ] `User has_one :payment`
-- [ ] Registration form with charge (Checkout or Payment Element; never send card data to the server)
-- [ ] `RegistrationsController`: create user + $10 charge; roll back if payment fails
-- [ ] Devise route pointing at the custom registrations controller
-- [ ] Stimulus (or hosted Checkout) for the payment flow
+- [x] Stripe gem and initializer (keys in credentials or environment)
+- [x] `Payment` model and migration (email, Stripe Checkout session id, `user_id`)
+- [x] `User has_one :payment`
+- [x] Registration form selects a one-time $10/$20 plan (card data stays on Stripe Checkout)
+- [x] Custom `RegistrationsController` creates the user and pending payment checkout
+- [x] Devise route points at the custom registrations controller
+- [x] Stripe Checkout and signed webhooks activate confirmed one-time payments
+- [ ] Configure Stripe test keys and verify the full checkout/webhook flow
 
 ## Step 7 — Turbo + Stripe compatibility
 

@@ -1,0 +1,10 @@
+<% content_for :title, "Checkout not completed" %>
+
+<section class="text-center py-5">
+  <h1 class="h2">Checkout not completed</h1>
+  <p class="lead">Your payment was not completed. You can safely try checkout again.</p>
+  <%= form_with url: retry_checkout_payments_path, method: :post, class: "mt-4", data: { turbo: false } do |form| %>
+    <%= form.hidden_field :session_id, value: @stripe_session.id %>
+    <%= form.submit "Retry checkout", class: "btn btn-primary" %>
+  <% end %>
+</section>

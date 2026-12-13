@@ -10,7 +10,7 @@ class WelcomeControllerTest < ActionDispatch::IntegrationTest
     assert_select ".plan-card h3", "Amaze"
     assert_select ".plan-card .plan-price span", "$10"
     assert_select ".plan-card .plan-price span", "$20"
-    assert_select "a[href='#{new_user_registration_path}']", text: "Get started", count: 1
-    assert_select "a[href='#{new_user_registration_path}']", text: "Sign up", count: 2
+    assert_select "a[href='#{new_user_registration_path(plan: "premium")}']", text: "Choose Premium"
+    assert_select "a[href='#{new_user_registration_path(plan: "amaze")}']", text: "Choose Amaze"
   end
 end

@@ -1,5 +1,9 @@
 Rails.application.routes.draw do
-  devise_for :users
+  devise_for :users, controllers: { registrations: "users/registrations" }
+  get "payments/success", to: "payments#success", as: :payment_success
+  get "payments/cancel", to: "payments#cancel", as: :payment_cancel
+  post "payments/retry", to: "payments#retry_checkout", as: :retry_checkout_payments
+  post "stripe/webhooks", to: "stripe_webhooks#create", as: :stripe_webhooks
   root "welcome#index"
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
