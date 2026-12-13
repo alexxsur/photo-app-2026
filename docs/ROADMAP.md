@@ -2,9 +2,10 @@
 
 Implementation checklist. Mark an item complete when its code or configuration
 is present; a checked item does not mean production deployment has been tested.
-The application has a public welcome page, Devise authentication, and Bootstrap
-styles compiled through cssbundling-rails. `/up` remains available for health
-checks; the remaining roadmap covers production readiness and product features.
+The application has a public welcome page, Devise authentication, Bootstrap
+styles compiled through cssbundling-rails, and Stripe Checkout for one-time
+payments. `/up` remains available for health checks; the remaining roadmap
+covers production readiness and product features.
 
 ## Step 1 — Home page
 
@@ -60,8 +61,8 @@ checks; the remaining roadmap covers production readiness and product features.
 
 ## Step 7 — Turbo + Stripe compatibility
 
-- [ ] Payment JS initializes correctly with Turbo (Stimulus `connect`, or hosted Checkout)
-- [ ] Forms and Logout still work with Turbo
+- [ ] Verify hosted Checkout navigation and retry work alongside Turbo (those forms use normal browser navigation)
+- [ ] Verify other forms and Logout still work with Turbo
 - [x] Do not disable Turbo
 
 ## Step 8 — Image uploads

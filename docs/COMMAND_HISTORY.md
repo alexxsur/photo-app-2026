@@ -17,7 +17,9 @@ rerun as routine setup.
 | `rails new photo-app-2026` | Creates the Rails application. |
 | `bundle install` | Installs the Ruby dependencies from the Gemfile. |
 | `bundle update` | Updates dependencies to newer versions allowed by the Gemfile and rewrites `Gemfile.lock`; review and test the resulting dependency changes. |
+| `bundle add stripe` | Adds the Stripe gem to the Gemfile and updates the bundle. |
 | `rails generate controller welcome index` | Generates the welcome controller, view, and test; the root route is configured separately. |
+| `rails generate model Payment email:string token:string user_id:integer` | Generates the initial payment model and migration; later migrations add the checkout fields. |
 | `bin/rails generate devise:install` | Generates Devise's initial configuration. |
 | `bin/rails generate devise User --confirmable` | Generates the Devise user model and migration; confirmation columns are provided by a separate migration in this project. |
 | `bin/rails generate devise:views` | Generates Devise views for customization. |
@@ -81,6 +83,28 @@ tasks. They are grouped by purpose and are not all required on every run.
 | `yarn install --frozen-lockfile` | Installs JavaScript dependencies without changing the lockfile. |
 | `yarn build:css` | Compiles and prefixes the application's CSS. |
 | `bin/setup --skip-server` | Installs Ruby dependencies and prepares the database without starting the server; it does not install JavaScript dependencies. |
+
+## Stripe and credentials
+
+The following commands were reported as used; their results have not been
+verified. The `npx` and `stripe` invocations are alternatives, not steps that
+all need to be run. Use test-mode credentials for local checkout and keep keys
+and signing secrets out of source control.
+
+| Command | Purpose |
+| --- | --- |
+| `bin/rails credentials:edit` | Opens encrypted Rails credentials in the configured editor. |
+| `EDITOR=vim bin/rails credentials:edit` | Opens encrypted Rails credentials using Vim. |
+| `stripe login` | Authenticates the locally installed Stripe CLI. |
+| `npx @stripe/cli login` | Reported alternative invocation for Stripe CLI authentication; verify availability in the local environment. |
+| `stripe listen --forward-to localhost:3000/stripe/webhooks` | Forwards Stripe events to the local webhook endpoint. |
+| `npx @stripe/cli listen --forward-to localhost:3000/stripe/webhooks` | Reported alternative invocation to forward events; verify availability in the local environment. |
+| `npx @stripe/cli listen --events checkout.session.completed,checkout.session.async_payment_succeeded --forward-to localhost:3000/stripe/webhooks` | Reported alternative invocation that forwards only the two supported Checkout events. |
+| `stripe agent setup` | Reported Stripe CLI setup command; consult the installed CLI's help before use. |
+
+Use the signing secret displayed by the active listener as the webhook secret
+for local testing. Starting the listener is not a substitute for configuring
+the Stripe test API key and completing the checkout flow.
 
 ## Database and tests
 

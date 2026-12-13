@@ -23,9 +23,25 @@ Use this checklist after generating or changing application files.
    ```
 
    The root path (`/`) already routes to `WelcomeController#index`, and `/up`
-   remains the Rails health check. The welcome view is a minimal page; the
-   planned landing page remains to be implemented. `bin/dev` watches and
-   rebuilds the CSS.
+   remains the Rails health check. The welcome page displays the available
+   plans. `bin/dev` watches and rebuilds the CSS.
+
+## Stripe checkout validation
+
+1. Configure a Stripe test secret key and webhook signing secret in Rails
+   credentials as described in the [README](../README.md#stripe-one-time-payments).
+   Environment variables are also supported; nonempty credentials take
+   precedence.
+2. Log in to the Stripe CLI, then run
+   `stripe listen --forward-to localhost:3000/stripe/webhooks` in a separate
+   terminal. Set the webhook secret to the signing secret displayed by that
+   listener and restart Rails after changing credentials.
+3. With Rails and MailCatcher running, choose a plan and register. Complete
+   Checkout using Stripe test mode, open the confirmation email in
+   <http://127.0.0.1:1080>, and follow its link.
+4. Verify that the signed webhook updates the payment and that sign-in succeeds
+   only after both payment and email confirmation. This is a manual
+   end-to-end check; automated tests do not replace it.
 
 ## Configuration checks
 
@@ -47,6 +63,8 @@ Use this checklist after generating or changing application files.
 - `config/deploy.yml` contains placeholder server and registry settings. Do not
   deploy until these, the production domain, HTTPS, and required secrets are
   configured.
+- Before accepting production payments, configure production Stripe credentials
+  and a webhook endpoint with its own signing secret.
 
 ## Validation
 

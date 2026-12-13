@@ -2,7 +2,8 @@
 
 PhotoApp is a Rails application scaffold for a photo-sharing service. It has a
 public welcome page, Devise authentication with account confirmation, and
-Bootstrap styling. Payments and photo management remain planned.
+Bootstrap styling. Stripe Checkout handles one-time plan payments; photo
+management remains planned.
 
 ## Requirements
 
@@ -38,9 +39,10 @@ delivered to real inboxes. Start MailCatcher in one terminal:
 bundle exec mailcatcher --foreground --ip 127.0.0.1
 ```
 
-Then start the Rails app with `bin/dev` in another terminal. Register at
-<http://localhost:3000/users/sign_up>, then open
-<http://127.0.0.1:1080> to view the confirmation email and follow its link.
+Then start the Rails app with `bin/dev` in another terminal. Choose a plan on
+<http://localhost:3000/> and register, then open <http://127.0.0.1:1080> to
+view the confirmation email and follow its link. Registration also starts a
+Stripe Checkout session, which requires the development Stripe setup below.
 MailCatcher receives SMTP on `127.0.0.1:1025` and provides its inbox on port
 `1080`. Confirmation email delivery in production still requires a real SMTP
 provider and domain configuration.
@@ -49,8 +51,9 @@ provider and domain configuration.
 
 The Premium and Amaze choices use Stripe Checkout for one-time payments of
 USD 10 and USD 20. Card details are entered on Stripe-hosted Checkout and never
-pass through this Rails app. A signed webhook activates the account only after
-Stripe confirms the payment. Checkout requires Stripe test keys in development:
+pass through this Rails app. A signed webhook activates the payment after Stripe
+confirms it is paid. Signing in requires both an active payment and a confirmed
+email address. Checkout requires Stripe test keys in development:
 
 ```yaml
 # Add with `bin/rails credentials:edit`
@@ -61,8 +64,13 @@ stripe:
 
 In development, forward Stripe test webhooks to
 `http://localhost:3000/stripe/webhooks` (for example with
-`stripe listen --forward-to localhost:3000/stripe/webhooks`). Keep webhook
-signatures enabled; only verified paid Checkout events activate the account.
+`stripe listen --forward-to localhost:3000/stripe/webhooks`). Use the signing
+secret printed by that listener as `stripe.webhook_secret`, not the secret for a
+different webhook endpoint. Keep webhook signatures enabled; only verified paid
+Checkout events activate the payment.
+Alternatively, `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` can be set in
+the Rails process environment; nonempty values in Rails credentials take
+precedence over those environment variables.
 The registration and checkout retry forms use normal browser navigation for the
 redirect to Stripe; Turbo remains enabled elsewhere.
 Production also requires a real `APP_HOST`, production Stripe credentials, and
